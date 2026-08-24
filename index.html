@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn scope creep into a clear, client-ready change order in under a minute.">
+  <title>ScopeSeal — Change Order Generator for Freelancers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav><a class="brand" href="#">ScopeSeal</a><a href="#pricing">Pricing</a></nav>
+    <div class="hero-copy">
+      <p class="eyebrow">FOR FREELANCERS & SMALL STUDIOS</p>
+      <h1>Stop doing “one more thing” for free.</h1>
+      <p>Turn an out-of-scope request into a calm, professional change order—priced, scheduled, and ready to send.</p>
+      <a class="button" href="#builder">Create a change order</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="trust-strip" aria-label="Product benefits">
+      <span>⚡ Ready in 60 seconds</span><span>🔒 Data stays on your device</span><span>✦ No account required</span>
+    </section>
+
+    <section id="builder" class="builder">
+      <div class="panel">
+        <p class="step">01 · SCOPE</p>
+        <h2>Price the new request</h2>
+        <form id="change-order-form">
+          <label>Client name <input id="client" placeholder="Northstar Studio" maxlength="80"></label>
+          <label>Project <input id="project" placeholder="Website redesign" maxlength="100"></label>
+          <label>Requested change <textarea id="change" placeholder="Add a searchable case-study archive" maxlength="600" required></textarea></label>
+          <div class="row">
+            <label>Estimated hours <input id="hours" type="number" min="0.25" max="10000" step="0.25" value="6" required></label>
+            <label>Hourly rate <input id="rate" type="number" min="1" max="1000000" step="1" value="100" required></label>
+          </div>
+          <div class="row">
+            <label>Currency
+              <select id="currency"><option value="USD">USD ($)</option><option value="KRW">KRW (₩)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option></select>
+            </label>
+            <label>Risk buffer
+              <select id="buffer"><option value="0">None</option><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option><option value="50">50%</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Extra delivery days <input id="days" type="number" min="0" max="365" step="1" value="3" required></label>
+            <label>Payment due
+              <select id="payment"><option value="before work begins">Before work begins</option><option value="50% upfront and 50% on delivery">50% upfront / 50% on delivery</option><option value="on delivery">On delivery</option></select>
+            </label>
+          </div>
+          <label class="check"><input id="rush" type="checkbox"> Apply 25% rush fee</label>
+        </form>
+      </div>
+
+      <aside class="panel output" aria-live="polite">
+        <p class="step">02 · SEND</p>
+        <div class="total-label">CHANGE ORDER TOTAL</div>
+        <div id="total" class="total">$720.00</div>
+        <div id="breakdown" class="breakdown">6 hours × $100.00 + 20% buffer</div>
+        <textarea id="message" readonly aria-label="Generated client message"></textarea>
+        <button id="copy" class="button wide" type="button">Copy client message</button>
+        <button id="download" class="button secondary wide" type="button">Download .txt</button>
+        <p id="status" class="status" role="status"></p>
+      </aside>
+    </section>
+
+    <section class="how">
+      <p class="eyebrow">WHY IT WORKS</p>
+      <h2>Protect the relationship and the margin.</h2>
+      <div class="cards"><article><b>1</b><h3>Remove ambiguity</h3><p>Describe exactly what changed and what it costs.</p></article><article><b>2</b><h3>Price the unknown</h3><p>Add a visible buffer and rush premium instead of absorbing risk.</p></article><article><b>3</b><h3>Get approval first</h3><p>Make payment and timeline impact explicit before work starts.</p></article></div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div><p class="eyebrow">FOUNDING OFFER</p><h2>Recover one hour. It pays for itself.</h2><p>Use the free generator now. Get the Pro template pack with 12 editable change-order scripts, approval follow-ups, and late-payment wording.</p></div>
+      <div class="price-card"><span>PLANNED ONE-TIME PURCHASE</span><strong>$9</strong><p>No subscription · Commercial use · Future template updates</p><a class="button wide" href="https://github.com/softpeanut/scopeseal/issues/new?title=Pro%20early%20access&body=I%27m%20interested%20in%20the%20planned%20ScopeSeal%20Pro%20template%20pack.%20The%20kind%20of%20client%20work%20I%20do%20is%3A%20">Request Pro early access</a><small>This records interest in a public GitHub issue. Checkout is not open and no payment is collected.</small></div>
+    </section>
+  </main>
+  <footer>ScopeSeal · Private by design. Your project details never leave this browser.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
