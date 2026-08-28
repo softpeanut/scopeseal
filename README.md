@@ -7,8 +7,8 @@ ScopeSeal is a zero-backend change-order generator for freelancers and small stu
 - **Buyer:** English-speaking freelancers and 1–5 person agencies doing fixed-price client work.
 - **Pain:** Small additions are performed for free because asking for approval feels confrontational and preparing paperwork takes too long.
 - **Free wedge:** A useful change-order message in under one minute, with transparent scope, price, timeline impact, and approval language.
-- **Paid offer:** **$9 one time** for 12 editable scripts covering revisions, rush work, approval follow-ups, late payment, paused projects, and cancellation. No subscription.
-- **Primary CTA:** “Request Pro early access.” Until checkout exists, it opens a prefilled public GitHub issue instead of implying that payment can be collected.
+- **Paid offer:** completed v1.0.0 pack with 12 editable scripts. Personal is 15,000 sats for one user; Studio is 100,000 sats for up to 10 named users in one legal organization. No subscription.
+- **Primary CTA:** the live pseudonymous Shopstr listing. Complete license, delivery, privacy, and refund terms are published before payment.
 - **Validation signal:** Count unique visitors, completed calculations, CTA clicks, and genuine early-access emails. Do not interpret visits alone as purchase intent.
 
 ## Run locally
@@ -38,11 +38,11 @@ Also inspect the page at mobile and desktop widths and test clipboard/download b
 - There are no cookies, analytics, API calls, AI services, or third-party assets.
 - The static files can be hosted for free on GitHub Pages, Cloudflare Pages, or Netlify.
 
-## Gates before revenue
+## Revenue path
 
-1. Deploy to a public static host (requires owner account/login or an existing authorized repository).
-2. Add a checkout only after the offer receives genuine interest. Stripe Payment Links, Lemon Squeezy, or Gumroad each requires an owner account, payout details, terms acceptance, and possibly identity/tax verification.
-3. Create the promised 12-template Pro pack before accepting payment.
-4. Add privacy/terms/refund pages appropriate to the selected merchant and seller jurisdiction.
+1. The completed seller-held ZIP contains 12 templates, a guide, license, and checksum manifest.
+2. The Shopstr listing requests only a GitHub username and settles by Lightning under a pseudonymous merchant identity.
+3. Verified purchases are delivered through a buyer-only GitHub repository within one business day.
+4. `pro-terms.md` defines license, delivery, support, refund, privacy, and non-advice boundaries.
 
-Nothing in this prototype constitutes confirmed revenue. A click or email is validation evidence; only settled, withdrawable payment counts as revenue.
+The listing is not revenue. Only settled, withdrawable payment counts as revenue.
