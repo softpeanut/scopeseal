@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { calculate, money, makeMessage } = require("./app.js");
@@ -16,4 +17,13 @@ assert.match(message, /Add a pricing page/);
 assert.match(message, /\$80\.00/);
 assert.match(message, /adds 1 business day/);
 assert.match(message, /reply “Approved”/);
-console.log("ScopeSeal: 10 assertions passed");
+
+const terms = await readFile(new URL("./pro-terms.md", import.meta.url), "utf8");
+const card = await readFile(new URL("./scope-seal-card.svg", import.meta.url), "utf8");
+assert.match(terms, /Personal — 15,000 sats/);
+assert.match(terms, /Studio — 100,000 sats/);
+assert.match(terms, /must contain only the buyer's GitHub username/);
+assert.match(terms, /not legal, tax, accounting/);
+assert.doesNotMatch(`${terms}\n${card}`, /gimbeomjin|gmail|naver|\/Users\//i);
+assert.match(card, /12 editable client scripts/);
+console.log("ScopeSeal: 16 assertions passed");
